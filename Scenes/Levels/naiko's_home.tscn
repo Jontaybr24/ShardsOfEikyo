@@ -18,47 +18,47 @@ size = Vector2(4.0178576, 241)
 shader = ExtResource("6_d7177")
 shader_parameter/sensitivity = 0.03
 shader_parameter/Sobel_sensitivity = 0.2
+shader_parameter/Strength = 1.0
 shader_parameter/NOISE_TEXTURE = ExtResource("7_q4oht")
 shader_parameter/PAPER_TEXTURE = ExtResource("8_ggolm")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d7177"]
 size = Vector2(82, 188)
 
-[node name="Naiko\'s Home" type="Node2D"]
+[node name="Naiko\'s Home" type="Node2D" unique_id=53426471]
 
-[node name="Game Manager" parent="." instance=ExtResource("1_c636m")]
+[node name="Game Manager" parent="." unique_id=1622643922 instance=ExtResource("1_c636m")]
 
-[node name="Naiko" parent="." instance=ExtResource("2_q6e1e")]
+[node name="Naiko" parent="." unique_id=1747006634 instance=ExtResource("2_q6e1e")]
 
-[node name="Ground" type="StaticBody2D" parent="."]
+[node name="Ground" type="StaticBody2D" parent="." unique_id=161495487]
 position = Vector2(0, 376)
 scale = Vector2(2000, 1.424)
 
-[node name="Box" type="Sprite2D" parent="Ground"]
+[node name="Box" type="Sprite2D" parent="Ground" unique_id=12882807]
 scale = Vector2(0.015935509, 1)
 texture = ExtResource("3_ow1ir")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=585731880]
 shape = SubResource("RectangleShape2D_bsot5")
 one_way_collision = true
 
-[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=681632025]
 position_smoothing_speed = 10.0
 script = ExtResource("4_8r0ny")
-target = NodePath("../Naiko")
 
-[node name="UI" parent="Camera2D" instance=ExtResource("5_d7177")]
+[node name="UI" parent="Camera2D" unique_id=2120996272 instance=ExtResource("5_d7177")]
 
-[node name="Img6690RemovebgPreview" type="Sprite2D" parent="."]
+[node name="Img6690RemovebgPreview" type="Sprite2D" parent="." unique_id=668848512]
 material = SubResource("ShaderMaterial_q4oht")
 position = Vector2(-2216, -91)
 texture = ExtResource("7_d7177")
 
-[node name="Exit" type="Area2D" parent="."]
+[node name="Exit" type="Area2D" parent="." unique_id=825083569]
 position = Vector2(3958, 60)
 script = ExtResource("10_q4oht")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=1661497313]
 shape = SubResource("RectangleShape2D_d7177")
 
 [connection signal="body_entered" from="Exit" to="Exit" method="_on_body_entered"]

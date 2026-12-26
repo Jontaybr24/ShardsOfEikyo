@@ -2459,7 +2459,6 @@ position = Vector2(3570, 1893)
 
 [node name="Block" parent="Abilities" unique_id=425630561 instance=ExtResource("22_yj43f")]
 position = Vector2(7208, -34)
-ability_name = "block"
 description = "Press D/L1 to block attacks with bark"
 
 [node name="WoodShield" type="Sprite2D" parent="Abilities/Block" unique_id=34483104]
@@ -2468,7 +2467,6 @@ texture = ExtResource("23_v5exg")
 
 [node name="Dash" parent="Abilities" unique_id=1003805834 instance=ExtResource("22_yj43f")]
 position = Vector2(3159, -589)
-ability_name = "dash"
 description = "Press Shift/R2 to dash. Hold to Sprint."
 
 [node name="Dash2" type="Sprite2D" parent="Abilities/Dash" unique_id=1728475948]
@@ -2477,7 +2475,6 @@ texture = ExtResource("24_u3qvk")
 
 [node name="InkBlast" parent="Abilities" unique_id=1882605376 instance=ExtResource("22_yj43f")]
 position = Vector2(15512, -1203)
-ability_name = "inkblast"
 description = "Press W/R1 to release a wave of Ink. 
 Cost 15 Ink"
 
@@ -2487,7 +2484,6 @@ texture = ExtResource("25_i4tbg")
 
 [node name="InkSlam" parent="Abilities" unique_id=1138299316 instance=ExtResource("22_yj43f")]
 position = Vector2(22593, -2921)
-ability_name = "slam"
 description = "Press W/R1 + Down to slam into the ground with Ink
 Cost 15 Ink"
 
@@ -2497,7 +2493,6 @@ texture = ExtResource("26_mwyth")
 
 [node name="Channel" parent="Abilities" unique_id=217229597 instance=ExtResource("22_yj43f")]
 position = Vector2(13745, -557)
-ability_name = "channel"
 description = "Hold C/L2 to channel crystals into your attack.
 Each attack cost 5 Shards"
 
@@ -2516,7 +2511,6 @@ script = ExtResource("31_s4vbe")
 
 [node name="DoubleJump" parent="Abilities" unique_id=183039037 instance=ExtResource("22_yj43f")]
 position = Vector2(14240, -628)
-ability_name = "doublejump"
 description = "Jump again mid air"
 
 [node name="Doubledump" type="Sprite2D" parent="Abilities/DoubleJump" unique_id=1317710035]

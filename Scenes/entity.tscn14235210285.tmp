@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://3khmnypklfmm"]
+
+[ext_resource type="Script" uid="uid://c83au1lrrouxt" path="res://Scripts/entity.gd" id="1_egtqx"]
+[ext_resource type="Texture2D" uid="uid://q0ddc2f61u1k" path="res://Temp Assets/shard.png" id="2_nwmpt"]
+[ext_resource type="Texture2D" uid="uid://bsibkr1lwtye" path="res://Temp Assets/Screenshot 2025-11-10 210536.png" id="3_egtqx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pimh3"]
+size = Vector2(34, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_egtqx"]
+size = Vector2(25, 20)
+
+[node name="RigidBody2D" type="RigidBody2D" groups=["Attackable"]]
+collision_layer = 2
+lock_rotation = true
+script = ExtResource("1_egtqx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.22857143, 0.22857147)
+texture = ExtResource("2_nwmpt")
+
+[node name="Armor" type="Sprite2D" parent="."]
+position = Vector2(-1.0000005, 1.0000007)
+scale = Vector2(0.15555556, 0.1935484)
+texture = ExtResource("3_egtqx")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_pimh3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 45)
+shape = SubResource("RectangleShape2D_egtqx")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

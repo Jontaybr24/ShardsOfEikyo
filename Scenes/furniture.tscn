@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://crd4qdwqewbr8"]
+[gd_scene format=3 uid="uid://crd4qdwqewbr8"]
 
 [ext_resource type="Shader" uid="uid://brnmdm5y5w1mf" path="res://Shaders/pen-lined.gdshader" id="1_f3f6m"]
 [ext_resource type="Texture2D" uid="uid://dvqdfrp5k5ql" path="res://Shaders/new_noise_texture_2d.tres" id="2_d31sv"]
@@ -9,6 +9,7 @@
 shader = ExtResource("1_f3f6m")
 shader_parameter/sensitivity = 2.0
 shader_parameter/Sobel_sensitivity = 1.5
+shader_parameter/Strength = 1.0
 shader_parameter/NOISE_TEXTURE = ExtResource("2_d31sv")
 shader_parameter/PAPER_TEXTURE = ExtResource("3_wljjq")
 
@@ -16,7 +17,7 @@ shader_parameter/PAPER_TEXTURE = ExtResource("3_wljjq")
 atlas = ExtResource("2_kfg7n")
 region = Rect2(449, 196, 25, 44)
 
-[node name="Sprite2D" type="Sprite2D"]
+[node name="Sprite2D" type="Sprite2D" unique_id=1547366112]
 texture_filter = 1
 material = SubResource("ShaderMaterial_d31sv")
 texture = SubResource("AtlasTexture_wljjq")

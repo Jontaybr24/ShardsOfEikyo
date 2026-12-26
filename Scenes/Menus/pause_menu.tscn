@@ -2,15 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cycafluqclp4y" path="res://Scripts/Menu/pause_menu.gd" id="1_emv3i"]
 
-[node name="Pause Menu" type="CanvasLayer"]
+[node name="Pause Menu" type="CanvasLayer" unique_id=867149350]
 script = ExtResource("1_emv3i")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=739662394]
 offset_right = 1150.0
 offset_bottom = 647.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="Panel"]
+[node name="Label" type="Label" parent="Panel" unique_id=550954543]
 layout_mode = 0
 offset_left = 491.0
 offset_top = 234.0

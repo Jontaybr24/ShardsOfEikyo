@@ -7,7 +7,6 @@
 [node name="Block" unique_id=425630561 instance=ExtResource("1_82j0f")]
 script = ExtResource("2_ranb7")
 
-[node name="Block" type="Node" parent="." index="2" unique_id=1937744726 node_paths=PackedStringArray("player")]
+[node name="Block" type="Node" parent="." index="2" unique_id=1937744726]
 script = ExtResource("2_3ur5i")
-player = NodePath("")
 metadata/_custom_type_script = "uid://bcbnq5kja0eau"

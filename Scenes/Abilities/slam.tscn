@@ -5,7 +5,6 @@
 
 [node name="Slam" unique_id=425630561 instance=ExtResource("1_u5py8")]
 
-[node name="Slam" type="Node" parent="." index="2" unique_id=284523760 node_paths=PackedStringArray("player")]
+[node name="Slam" type="Node" parent="." index="2" unique_id=284523760]
 script = ExtResource("2_5w5uh")
-player = NodePath("")
 metadata/_custom_type_script = "uid://1da4ba3xj7n1"

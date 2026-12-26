@@ -1,0 +1,57 @@
+[gd_scene load_steps=10 format=3 uid="uid://bd53ynllc0vex"]
+
+[ext_resource type="Script" uid="uid://cbwl6jppk3rcq" path="res://Scripts/quick_inkling.gd" id="1_daoxt"]
+[ext_resource type="Texture2D" uid="uid://c5u7w332vcc3y" path="res://Temp Assets/speedster.png" id="2_daoxt"]
+[ext_resource type="Shader" uid="uid://brnmdm5y5w1mf" path="res://Shaders/pen-lined.gdshader" id="3_rljve"]
+[ext_resource type="Texture2D" uid="uid://dvqdfrp5k5ql" path="res://Shaders/new_noise_texture_2d.tres" id="4_cu4ai"]
+[ext_resource type="Texture2D" uid="uid://bhcwhorf5l1w0" path="res://Shaders/paper.jpg" id="5_d0hj1"]
+[ext_resource type="Texture2D" uid="uid://bsibkr1lwtye" path="res://Temp Assets/Screenshot 2025-11-10 210536.png" id="6_2ii76"]
+[ext_resource type="PackedScene" uid="uid://ctmsstd6uq73w" path="res://Scenes/attack_box.tscn" id="7_udkui"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4jcqo"]
+shader = ExtResource("3_rljve")
+shader_parameter/sensitivity = 0.03
+shader_parameter/Sobel_sensitivity = 0.15
+shader_parameter/NOISE_TEXTURE = ExtResource("4_cu4ai")
+shader_parameter/PAPER_TEXTURE = ExtResource("5_d0hj1")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1dp5w"]
+
+[node name="Speedster" type="RigidBody2D" groups=["Attackable"]]
+collision_layer = 2
+lock_rotation = true
+script = ExtResource("1_daoxt")
+attack_time = null
+health = 30
+armor = null
+damage = 25
+immunities = null
+type = 0
+armor_type = null
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3, -15)
+scale = Vector2(0.38581422, 0.38581428)
+texture = ExtResource("2_daoxt")
+
+[node name="Armor" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_4jcqo")
+position = Vector2(-1.0000005, 1.0000007)
+scale = Vector2(0.15555556, 0.1935484)
+texture = ExtResource("6_2ii76")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PackedVector2Array(-22, -27, 57, -68, 57, -49, 27, -22, 28, 42, -35, 42, -22, 6, -55, 4, -72, -11, -65, -21)
+
+[node name="Attack box" parent="." instance=ExtResource("7_udkui")]
+position = Vector2(-69, 4.7683716e-07)
+scale = Vector2(1.965, 1.965)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 41)
+shape = SubResource("RectangleShape2D_1dp5w")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
